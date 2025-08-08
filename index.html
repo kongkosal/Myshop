@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Cart Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #dff1f3;
+    }
+
+    /* Header */
+    header {
+      background-color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      flex-wrap: wrap;
+    }
+
+    .nav-icons, .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    nav {
+      text-align: center;
+      padding: 10px 0;
+      background-color: white;
+      font-size: 14px;
+    }
+
+    nav a {
+      margin: 0 8px;
+      text-decoration: none;
+      color: black;
+    }
+
+    /* Cart Section */
+    .cart-container {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      background-color: white;
+      max-width: 1000px;
+      margin: 20px auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .cart-item {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+      flex-direction: row;
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: auto;
+      margin-right: 15px;
+      border-radius: 4px;
+    }
+
+    .item-info {
+      flex-grow: 1;
+    }
+
+    .item-info h4 {
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+
+    .item-info p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 6px 0;
+    }
+
+    .quantity-control button {
+      width: 24px;
+      height: 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cart-item .delete {
+      cursor: pointer;
+      font-size: 18px;
+      color: gray;
+      margin-left: 10px;
+    }
+
+    .total-section {
+      text-align: right;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .continue-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: black;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    footer .column {
+      width: 48%;
+      margin-bottom: 20px;
+    }
+
+    footer .column h4 {
+      margin-bottom: 10px;
+    }
+
+    footer .column a {
+      display: block;
+      text-decoration: none;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .subscribe input {
+      padding: 6px;
+      width: 160px;
+      margin-right: 5px;
+    }
+
+    .subscribe button {
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    /* MOBILE STYLES */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .cart-item img {
+        margin-bottom: 10px;
+      }
+
+      .item-info {
+        align-items: center;
+      }
+
+      .total-section {
+        text-align: center;
+      }
+
+      footer .column {
+        width: 100%;
+      }
+
+      nav {
+        font-size: 12px;
+      }
+
+      .logo {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-icons">
+      <span>📸</span>
+      <span>📱</span>
+      <span>✈️</span>
+      <span>🐦</span>
+    </div>
+    <div class="logo">NM</div>
+    <div class="nav-links">
+      <a href="#">🔍</a>
+      <a href="#">❤️</a>
+      <a href="#">LOG IN</a>
+      <a href="#">🛒</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#">CATEGORIES</a> |
+    <a href="#">SHOES&BAGS</a> |
+    <a href="#">NEW COLLECTION</a> |
+    <a href="#">SALE</a> |
+    <a href="#">HELP</a>
+  </nav>
+
+  <section class="cart-container">
+    <!-- Sample Cart Items -->
+    <div class="cart-item">
+      <img src="https://via.placeholder.com/90" alt="Crop Top" />
+      <div class="item-info">
+        <h4>CROP-TOP</h4>
+        <p>Size: XS</p>
+        <p>Color: black</p>
+        <div class="quantity-control">
+          <button>-</button>
+          <span>1</span>
+          <button>+</button>
+        </div>
+        <p>15.99 USD <span class="delete">🗑️</span></p>
+      </div>
+    </div>
+
+    <div class="cart-item">
+      <img src="https://via.placeholder.com/90" alt="Summer Dress" />
+      <div class="item-info">
+        <h4>SUMMER DRESS</h4>
+        <p>Size: XS</p>
+        <p>Color: red</p>
+        <div class="quantity-control">
+          <button>-</button>
+          <span>1</span>
+          <button>+</button>
+        </div>
+        <p>22.99 USD <span class="delete">🗑️</span></p>
+      </div>
+    </div>
+
+    <!-- Total Price -->
+    <div class="total-section">
+      TOTAL: 171.99 USD <br />
+      <a href="#" class="continue-btn">CONTINUE</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="column">
+      <div class="logo">NM</div>
+    </div>
+
+    <div class="column">
+      <h4>SHOPPING</h4>
+      <a href="#">Jeans</a>
+      <a href="#">Tops</a>
+      <a href="#">Dresses</a>
+      <a href="#">Sweaters</a>
+    </div>
+
+    <div class="column">
+      <h4>HELP</h4>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Payment</a>
+    </div>
+
+    <div class="column">
+      <h4>COOPERATION</h4>
+      <a href="#">Advertising</a>
+      <a href="#">Franchise</a>
+      <a href="#">Vacancies</a>
+    </div>
+
+    <div class="column subscribe">
+      <h4>SUBSCRIBE</h4>
+      <input type="email" placeholder="Your email" />
+      <button>➔</button>
+    </div>
+  </footer>
+
+</body>
+</html>
